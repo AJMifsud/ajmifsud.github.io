@@ -155,16 +155,22 @@
 	
     .mods-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(33%, 1fr));
+      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
       margin-bottom: 1.5rem;
       span {
-	    margin-bottom: 15px;
-	  }
-	  div {
-		display: flex;
-	    align-items: center;
-		flex-direction: column;
-	  }
+	      margin: 10px 0;
+	    }
+      div {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 5px;
+        justify-content: center;
+      }
     }
 
     .card {
@@ -280,7 +286,163 @@
       header { flex-direction: column; gap: 1rem; }
       nav a { margin: 0 0.75rem; }
     }
+
+    .bs-style-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .bs-style-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .bs-style-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: translateX(100%);
+    transition: transform 0.55s ease-in-out;
+    visibility: hidden;
+  }
+
+  .bs-style-item.is-active {
+    transform: translateX(0);
+    visibility: visible;
+    z-index: 1;
+  }
+
+  .bs-style-item.no-anim {
+    transition: none;
+  }
+
+  .bs-style-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bs-style-control {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 15%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    z-index: 2;
+    opacity: 0.65;
+    transition: opacity 0.2s ease, background 0.2s ease;
+  }
+
+  .bs-style-control.prev {
+    left: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0));
+  }
+
+  .bs-style-control.next {
+    right: 0;
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0));
+  }
+
+  .bs-style-control:hover {
+    opacity: 1;
+  }
+
+  .bs-style-chevron {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    line-height: 1;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  }
+
+  .bs-style-control.prev .bs-style-chevron {
+    left: 20px;
+  }
+
+  .bs-style-control.next .bs-style-chevron {
+    right: 20px;
+  }
   </style>
+<script>
+  (() => {
+    const state = new WeakMap();
+
+    const getState = (carousel) => {
+      if (!state.has(carousel)) {
+        state.set(carousel, { current: 0, locked: false });
+      }
+      return state.get(carousel);
+    };
+
+    const goTo = (carousel, direction) => {
+      const items = Array.from(carousel.querySelectorAll('.bs-style-item'));
+      if (items.length < 2) return;
+
+      const s = getState(carousel);
+      if (s.locked) return;
+
+      const delta = direction === 'next' ? 1 : -1;
+      const next = (s.current + delta + items.length) % items.length;
+      if (next === s.current) return;
+
+      s.locked = true;
+      const outgoing = items[s.current];
+      const incoming = items[next];
+
+      items.forEach((el) => el.classList.remove('is-active', 'no-anim'));
+      incoming.classList.add('no-anim');
+      incoming.style.transform = direction === 'next' ? 'translateX(100%)' : 'translateX(-100%)';
+      incoming.style.visibility = 'visible';
+      incoming.style.zIndex = '2';
+
+      outgoing.classList.add('is-active');
+      outgoing.style.transform = 'translateX(0)';
+      outgoing.style.zIndex = '1';
+
+      void incoming.offsetWidth;
+
+      incoming.classList.remove('no-anim');
+      incoming.classList.add('is-active');
+      incoming.style.transform = 'translateX(0)';
+
+      outgoing.style.transform = direction === 'next' ? 'translateX(-100%)' : 'translateX(100%)';
+
+      setTimeout(() => {
+        outgoing.classList.remove('is-active');
+        outgoing.style.visibility = '';
+        outgoing.style.transform = '';
+        outgoing.style.zIndex = '';
+        incoming.style.zIndex = '';
+        s.current = next;
+        s.locked = false;
+      }, 560);
+    };
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.bs-style-control');
+      if (!btn) return;
+
+      const carousel = btn.closest('.bs-style-carousel');
+      if (!carousel) return;
+
+      const direction = btn.classList.contains('next') ? 'next' : 'prev';
+      goTo(carousel, direction);
+    });
+  })();
+</script>
 </head>
 <body>
   <div class="container">
@@ -315,6 +477,32 @@
               <p>The RetroAchievements Game Picker is a personal web project designed to help players decide what to play next from their existing game library. It connects to the RetroAchievements API to retrieve the user's gaming library and achievement data, using a random selection process to pick a console followed by a game. The selection process takes the player's existing progress into account, automatically excluding games they have already completed or mastered, so the focus remains on games they still have left to play.<br><br>
 			  Beyond its random game selection feature, the project offers a range of additional features designed to give players a better understanding of their gaming habits. It provides insights into their play style, displays achievement progress and rank history, and includes custom filters that aren't available on the official RetroAchievements website. These filters allow users to refine their game library and tailor the selection process to their own preferences.<br><br>
 			  I originally developed the project as a way to teach myself JavaScript by building something practical that I would genuinely use. As the project has grown, I've continued adding features and refining its functionality, giving me the opportunity to develop my understanding of API integration and browser-based data storage while working on a project that combines my interest in gaming with programming.</p>
+              <div class="bs-style-carousel" data-carousel="game-picker" aria-roledescription="carousel">
+                <div class="bs-style-inner">
+                  <div class="bs-style-item is-active">
+                    <img src="assets/picker1.png" alt="Game Picker slide 1">
+                  </div>
+                  <div class="bs-style-item">
+                    <img src="assets/picker2.png" alt="Game Picker slide 2">
+                  </div>
+                  <div class="bs-style-item">
+                    <img src="assets/picker3.png" alt="Game Picker slide 3">
+                  </div>
+                  <div class="bs-style-item">
+                    <img src="assets/picker4.png" alt="Game Picker slide 4">
+                  </div>
+                  <div class="bs-style-item">
+                    <img src="assets/picker5.png" alt="Game Picker slide 5">
+                  </div>
+                </div>
+
+                <button type="button" class="bs-style-control prev" aria-label="Previous Game Picker image">
+                  <span class="bs-style-chevron" aria-hidden="true">&#10094;</span>
+                </button>
+                <button type="button" class="bs-style-control next" aria-label="Next Game Picker image">
+                  <span class="bs-style-chevron" aria-hidden="true">&#10095;</span>
+                </button>
+              </div>
               <div class="tags">
                 <span class="tag">HTML</span>
                 <span class="tag">CSS</span>
@@ -323,6 +511,7 @@
             </div>
             <div class="card-links">
               <a href="https://ajmifsud.github.io/gamepicker" target="_blank" rel="noopener">Live Demo &rarr;</a>
+              <a href="assets/Game Picker preview.mp4" target="_blank" rel="noopener">Video Demo &rarr;</a>
             </div>
           </article>
 
@@ -333,7 +522,33 @@
 			  Designed for 2 to 4 players, the objective is to get rid of all your cards before everyone else. The last player left holding cards is declared the Dunghead! The game follows a set of card-ranking rules, with certain cards acting as special tricks that can change the course of play. These include the ability to take another turn, skip the next player, restrict which cards can be played or clear the entire pile.<br><br>
 			  The game recreates the different stages of play, from the initial hand of cards through to the face-up and face-down cards that players must eventually work their way through. Much of the gameplay is handled automatically, including dealing cards, managing turns and enforcing the rules. It also includes customisable settings, allowing players to adjust the number of players, bot speeds and other aspects of the game.<br><br>
 			  I developed Dunghead as a more ambitious JavaScript project, with a particular focus on implementing the game's rules and handling the different interactions between players. It was especially rewarding to take a game I had enjoyed growing up and bring it to life through my own code.</p>
-              <div class="tags">
+        <div class="bs-style-carousel" data-carousel="dunghead" aria-roledescription="carousel">
+          <div class="bs-style-inner">
+            <div class="bs-style-item is-active">
+              <img src="assets/dunghead1.png" alt="Dunghead slide 1">
+            </div>
+            <div class="bs-style-item">
+              <img src="assets/dunghead2.png" alt="Dunghead slide 2">
+            </div>
+            <div class="bs-style-item">
+              <img src="assets/dunghead3.png" alt="Dunghead slide 3">
+            </div>
+            <div class="bs-style-item">
+              <img src="assets/dunghead4.png" alt="Dunghead slide 4">
+            </div>
+            <div class="bs-style-item">
+              <img src="assets/dunghead5.png" alt="Dunghead slide 5">
+            </div>
+          </div>
+
+          <button type="button" class="bs-style-control prev" aria-label="Previous Dunghead image">
+            <span class="bs-style-chevron" aria-hidden="true">&#10094;</span>
+          </button>
+          <button type="button" class="bs-style-control next" aria-label="Next Dunghead image">
+            <span class="bs-style-chevron" aria-hidden="true">&#10095;</span>
+          </button>
+        </div>      
+        <div class="tags">
                 <span class="tag">HTML</span>
                 <span class="tag">CSS</span>
                 <span class="tag">JavaScript</span>
@@ -350,6 +565,32 @@
               <p>Wordy is a personal web project inspired by the popular word-guessing game Wordle. The objective is to correctly identify a hidden word within a limited number of attempts, using feedback from each guess to work out which letters are in the correct positions and which letters appear elsewhere in the word.<br><br>
 			  Unlike the standard Wordle format, Wordy allows players to customise the length of the words they want to guess, offering greater flexibility and different levels of difficulty. It features an interactive on-screen keyboard and a definitions feature, which allows players to look up the meaning of a word once they've discovered it. This adds an additional educational element to the game, allowing players to expand their vocabulary alongside the usual word-guessing challenge.<br><br>
 			  I developed Wordy as a way to improve my JavaScript skills by recreating a familiar game while introducing my own functionality. The project has given me the opportunity to work with game logic and user interaction, as well as exploring how external resources can be used to retrieve and display information within a webpage.</p>
+              <div class="bs-style-carousel" data-carousel="wordy" aria-roledescription="carousel">
+                <div class="bs-style-inner">
+                  <div class="bs-style-item is-active">
+                    <img src="assets/wordy1.png" alt="Wordy slide 1">
+                  </div>
+                  <div class="bs-style-item">
+                    <img src="assets/wordy2.png" alt="Wordy slide 2">
+                  </div>
+                  <div class="bs-style-item">
+                    <img src="assets/wordy3.png" alt="Wordy slide 3">
+                  </div>
+                  <div class="bs-style-item">
+                    <img src="assets/wordy4.png" alt="Wordy slide 4">
+                  </div>
+                  <div class="bs-style-item">
+                    <img src="assets/wordy5.png" alt="Wordy slide 5">
+                  </div>
+                </div>
+
+                <button type="button" class="bs-style-control prev" aria-label="Previous Wordy image">
+                  <span class="bs-style-chevron" aria-hidden="true">&#10094;</span>
+                </button>
+                <button type="button" class="bs-style-control next" aria-label="Next Wordy image">
+                  <span class="bs-style-chevron" aria-hidden="true">&#10095;</span>
+                </button>
+              </div>
               <div class="tags">
                 <span class="tag">HTML</span>
                 <span class="tag">CSS</span>
@@ -368,9 +609,26 @@
 			<div><span>3D Modelled My Own Face to be a Playable Character</span><img src="assets/Screenshot 2026-12-02 085243.png" style="max-width:90%;"></div>
 			<div><span>Imported Halo 3 Guardian Map Assets into Blade & Sorcery</span><img src="assets/Screenshot 2026-12-02 090459.png" style="max-width:90%;"></div>
 			<div><span>Imported Spartan Armour into Blade & Sorcery</span><img src="assets/Screenshot 2026-12-02 090904.png" style="max-width:90%;"></div>
-			<div><span>Replaced Super Mario Odyssey's Character Model with LEGO Batman</span><img src="assets/screenshot (1).jpg" style="max-width:30%;"><img src="assets/screenshot (2).jpg" style="max-width:30%;"><img src="assets/screenshot (3).jpg" style="max-width:30%;"><br><span style="display: flex; width: 90%; justify-content: space-evenly;"><a href="assets/video_(1).mp4">Video 1</a><a href="assets/video_(2).mp4">Video 2</a></span></div>
-			<div><span>Custom Clone Hero Song Charts</span><br><a href="https://www.reddit.com/r/CloneHero/comments/ttrxi0/tenacious_ds_first_album_fully_charted/">Link</a></div>
-			<div><span>Custom Beat Saber Maps</span><br><a href="https://beatsaver.com/profile/259434">Link</a></div>
+			<div><span>Replaced Super Mario Odyssey's Character Model with LEGO Batman</span><div style="border: 0px; flex-direction: row;"><div style="border: 0px; max-width: 50%;"><img src="assets/screenshot (1).jpg" style="max-width:100%;"><img src="assets/screenshot (2).jpg" style="max-width:100%;"><img src="assets/screenshot (3).jpg" style="max-width:100%;"></div>
+        <div style="border: 0px; max-width: 50%;"><span>Video 1</span><video controls width="100%">
+          <source src="assets/video_(1).mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <span>Video 2</span>
+        <video controls width="100%">
+          <source src="assets/video_(2).mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video></div></div></div>
+			<div><span>Custom Clone Hero Song Charts</span><iframe width="100%" height="100%" src="https://www.youtube.com/embed/_4aMqY7VUp0?si=F_FLhLzI_t7TpDg6&amp;controls=0" title="YouTube video player" frameborder="0" allowfullscreen></iframe><a href="https://www.reddit.com/r/CloneHero/comments/ttrxi0/tenacious_ds_first_album_fully_charted/">Link</a></div>
+			<div><span>Custom Beat Saber Maps</span><div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+        <iframe 
+          src="https://allpoland.github.io/ArcViewer/?id=517a3&difficulty=Expert&mode=Standard" 
+          style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+          allow="fullscreen; autoplay"
+          loading="lazy"
+          title="ArcViewer Replay">
+        </iframe>
+      </div><a href="https://beatsaver.com/profile/259434">Link</a></div>
 			<div><span>Used Hex Editors for Binary File Analysis</span></div>
 			<div><span>Used Blender for 3D Model Investigation and Modification</span></div>
 			<div><span>Analysed 3D Mesh Geometry and Skeleton Structures</span></div>
