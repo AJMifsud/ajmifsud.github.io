@@ -1,69 +1,555 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Andy Mifsud E-Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal e-portfolio of Andy Mifsud, showcasing projects, skills, and experience." />
+  <title>Andy Mifsud — Portfolio</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --text: #1a1a1a;
+      --muted: #5f6368;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e5e7eb;
+      --max-width: 90vw;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #181b21;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --border: #2a2e37;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    /* Navigation */
+    header {
+      padding: 2rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 70%;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background-color: var(--surface);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+	
+    h3 {
+      font-size: 1.125rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+	
+    .mods-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(33%, 1fr));
+      margin-bottom: 1.5rem;
+      span {
+	    margin-bottom: 15px;
+	  }
+	  div {
+		display: flex;
+	    align-items: center;
+		flex-direction: column;
+	  }
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .card-links a {
+      font-size: 0.9rem;
+      color: var(--accent);
+      text-decoration: none;
+      margin-right: 1rem;
+      font-weight: 500;
+    }
+
+    .card-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills */
+    .skills-list {
+	  margin-bottom: 1.25rem;
+    }
+
+    .skill-pill {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    /* Experience / Education */
+    .timeline-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-title {
+      font-weight: 600;
+    }
+
+    .timeline-date {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .timeline-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      header { flex-direction: column; gap: 1rem; }
+      nav a { margin: 0 0.75rem; }
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
     <header>
-        <div class="container">
-            <h1>Andy Mifsud - IT Support</h1>
-            <nav>
-                <ul>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
+      <a href="#" class="logo">Andy Mifsud</a>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#social">Social</a>
+      </nav>
     </header>
 
-    <section id="about">
-        <div class="container">
-            <h2>About Me</h2>
-            <p>Write a brief introduction about yourself and your professional background here.</p>
+    <main>
+      <section class="hero" style="border-top: none;">
+        <h1>Hi, I’m Andy.<br />I build games and web applications to teach myself Javascript.</h1>
+        <p>I'm Andy, an IT enthusiast with a background in computing and technical support. I have a Level 4 HNC in Computing and Systems Development and previously worked as a Transformation and Innovation Assistant, where I gained practical experience supporting IT systems and troubleshooting technical issues.<br>
+			This page showcases my personal projects, which I've been creating as a way to teach myself JavaScript and develop my programming skills. I'm always looking to build on my existing knowledge and put what I learn into practice through projects of my own.</p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="assets/Andy Mifsud - CV 2026.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Download CV</a>
+          <a href="assets/Andy Mifsud reference form.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Download Reference Letter</a>
         </div>
-    </section>
+      </section>
 
-    <section id="skills">
-        <div class="container">
-            <h2>Skills</h2>
-            <ul>
-                <li>Programming Languages: HTML, CSS, JavaScript, VB.Net</li>
-                <li>Frameworks & Libraries: </li>
-                <li>Database Management:</li>
-                <li>Networking:</li>
-                <li>Operating Systems: Windows, Linux, Android</li>
-            </ul>
-        </div>
-    </section>
-
-    <section id="projects">
-        <div class="container">
-            <h2>Projects</h2>
-            <div class="project">
-                <h3>Project Name</h3>
-                <p>Description of the project.</p>
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+          <article class="card">
+            <div>
+              <h3>RetroAchievements Game Picker</h3>
+              <p>The RetroAchievements Game Picker is a personal web project designed to help players decide what to play next from their existing game library. It connects to the RetroAchievements API to retrieve the user's gaming library and achievement data, using a random selection process to pick a console followed by a game. The selection process takes the player's existing progress into account, automatically excluding games they have already completed or mastered, so the focus remains on games they still have left to play.<br><br>
+			  Beyond its random game selection feature, the project offers a range of additional features designed to give players a better understanding of their gaming habits. It provides insights into their play style, displays achievement progress and rank history, and includes custom filters that aren't available on the official RetroAchievements website. These filters allow users to refine their game library and tailor the selection process to their own preferences.<br><br>
+			  I originally developed the project as a way to teach myself JavaScript by building something practical that I would genuinely use. As the project has grown, I've continued adding features and refining its functionality, giving me the opportunity to develop my understanding of API integration and browser-based data storage while working on a project that combines my interest in gaming with programming.</p>
+              <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
             </div>
-            <!-- Add more project entries as needed -->
-        </div>
-    </section>
+            <div class="card-links">
+              <a href="https://ajmifsud.github.io/gamepicker" target="_blank" rel="noopener">Live Demo &rarr;</a>
+            </div>
+          </article>
 
-    <section id="contact">
-        <div class="container">
-            <h2>Contact Me</h2>
-            <p>Email: andy.j.mifsud@gmail.com</p>
-            <p>LinkedIn: <a href="https://www.linkedin.com/in/ajmifsud/">Andy Mifsud</a></p>
+          <article class="card">
+            <div>
+              <h3>Dunghead (Card Game)</h3>
+              <p>Dunghead is a browser-based adaptation of a traditional card game that I grew up playing. Having spent time playing the original game, being able to recreate it through programming was a particularly special experience, allowing me to turn something I have fond memories of into an interactive digital version.<br><br>
+			  Designed for 2 to 4 players, the objective is to get rid of all your cards before everyone else. The last player left holding cards is declared the Dunghead! The game follows a set of card-ranking rules, with certain cards acting as special tricks that can change the course of play. These include the ability to take another turn, skip the next player, restrict which cards can be played or clear the entire pile.<br><br>
+			  The game recreates the different stages of play, from the initial hand of cards through to the face-up and face-down cards that players must eventually work their way through. Much of the gameplay is handled automatically, including dealing cards, managing turns and enforcing the rules. It also includes customisable settings, allowing players to adjust the number of players, bot speeds and other aspects of the game.<br><br>
+			  I developed Dunghead as a more ambitious JavaScript project, with a particular focus on implementing the game's rules and handling the different interactions between players. It was especially rewarding to take a game I had enjoyed growing up and bring it to life through my own code.</p>
+              <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://ajmifsud.github.io/dunghead" target="_blank" rel="noopener">Play Dunghead &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3>Wordy! - A Wordle remake by Andy!</h3>
+              <p>Wordy is a personal web project inspired by the popular word-guessing game Wordle. The objective is to correctly identify a hidden word within a limited number of attempts, using feedback from each guess to work out which letters are in the correct positions and which letters appear elsewhere in the word.<br><br>
+			  Unlike the standard Wordle format, Wordy allows players to customise the length of the words they want to guess, offering greater flexibility and different levels of difficulty. It features an interactive on-screen keyboard and a definitions feature, which allows players to look up the meaning of a word once they've discovered it. This adds an additional educational element to the game, allowing players to expand their vocabulary alongside the usual word-guessing challenge.<br><br>
+			  I developed Wordy as a way to improve my JavaScript skills by recreating a familiar game while introducing my own functionality. The project has given me the opportunity to work with game logic and user interaction, as well as exploring how external resources can be used to retrieve and display information within a webpage.</p>
+              <div class="tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JavaScript</span>
+              </div>
+            </div>
+            <div class="card-links">
+              <a href="https://ajmifsud.github.io/wordy" target="_blank" rel="noopener">Play Wordy! &rarr;</a>
+            </div>
+          </article>
         </div>
-    </section>
+		
+        <div>
+		  <h3>Game Mods & Addons Development</h3>
+		  <div class="mods-grid">
+			<div><span>3D Modelled My Own Face to be a Playable Character</span><img src="assets/Screenshot 2026-12-02 085243.png" style="max-width:90%;"></div>
+			<div><span>Imported Halo 3 Guardian Map Assets into Blade & Sorcery</span><img src="assets/Screenshot 2026-12-02 090459.png" style="max-width:90%;"></div>
+			<div><span>Imported Spartan Armour into Blade & Sorcery</span><img src="assets/Screenshot 2026-12-02 090904.png" style="max-width:90%;"></div>
+			<div><span>Replaced Super Mario Odyssey's Character Model with LEGO Batman</span><img src="assets/screenshot (1).jpg" style="max-width:30%;"><img src="assets/screenshot (2).jpg" style="max-width:30%;"><img src="assets/screenshot (3).jpg" style="max-width:30%;"><br><span style="display: flex; width: 90%; justify-content: space-evenly;"><a href="assets/video_(1).mp4">Video 1</a><a href="assets/video_(2).mp4">Video 2</a></span></div>
+			<div><span>Custom Clone Hero Song Charts</span><br><a href="https://www.reddit.com/r/CloneHero/comments/ttrxi0/tenacious_ds_first_album_fully_charted/">Link</a></div>
+			<div><span>Custom Beat Saber Maps</span><br><a href="https://beatsaver.com/profile/259434">Link</a></div>
+			<div><span>Used Hex Editors for Binary File Analysis</span></div>
+			<div><span>Used Blender for 3D Model Investigation and Modification</span></div>
+			<div><span>Analysed 3D Mesh Geometry and Skeleton Structures</span></div>
+		  </div>
+        </div>
+		
+      </section>
+
+      <section id="skills">
+        <h2>Skills & Tools</h2>
+        <h2>Skills & Tools</h2>
+        <div class="skills-list">
+		  <h3>Programming and Development</h3>
+		  <div>
+		    <span class="skill-pill">JavaScript</span>
+		    <span class="skill-pill">API Integration</span>
+		    <span class="skill-pill">HTML & CSS</span>
+		    <span class="skill-pill">JSON</span>
+		    <span class="skill-pill">SQL</span>
+		    <span class="skill-pill">IndexedDB</span>
+		    <span class="skill-pill">localStorage</span>
+		    <span class="skill-pill">Game Logic</span>
+		    <span class="skill-pill">Web Applications</span>
+	  	    <span class="skill-pill">IndexedDB</span>
+		  </div>
+        </div>
+        <div class="skills-list">
+		  <h3>IT Support and Systems Administration</h3>
+		  <div>
+		    <span class="skill-pill">First-Line IT Support</span>
+			<span class="skill-pill">Technical Troubleshooting</span>
+			<span class="skill-pill">Windows 11</span>
+			<span class="skill-pill">Software Support</span>
+			<span class="skill-pill">Hardware Troubleshooting</span>
+			<span class="skill-pill">Network Configuration</span>
+			<span class="skill-pill">Disk Imaging</span>
+			<span class="skill-pill">IT Documentation</span>
+			<span class="skill-pill">User Training</span>
+		  </div>
+        </div>
+        <div class="skills-list">
+		  <h3>Software and Platforms</h3>
+		  <div>
+		    <span class="skill-pill">EMIS</span>
+			<span class="skill-pill">AccuRx</span>
+			<span class="skill-pill">Surgery Connect</span>
+			<span class="skill-pill">Jotform</span>
+			<span class="skill-pill">Wix</span>
+			<span class="skill-pill">Canva</span>
+			<span class="skill-pill">Paxton</span>
+			<span class="skill-pill">Filezilla</span>
+			<span class="skill-pill">Active Directory</span>
+			<span class="skill-pill">MS Office</span>
+			<span class="skill-pill">Photoshop</span>
+			<span class="skill-pill">Blender</span>
+			<span class="skill-pill">Unity</span>
+			<span class="skill-pill">Audacity</span>
+		  </div>
+        </div>
+        <div class="skills-list">
+		  <h3>Transferable Skills</h3>
+		  <div>
+		    <span class="skill-pill">First-Line IT Support</span>
+			<span class="skill-pill">Technical Troubleshooting</span>
+			<span class="skill-pill">Windows 11</span>
+			<span class="skill-pill">Software Support</span>
+			<span class="skill-pill">Hardware Troubleshooting</span>
+			<span class="skill-pill">Network Configuration</span>
+			<span class="skill-pill">PPPoE</span>
+			<span class="skill-pill">Disk Imaging</span>
+			<span class="skill-pill">IT Documentation</span>
+			<span class="skill-pill">User Training</span>
+		  </div>
+        </div>
+      </section>
+
+      
+	<section id="experience">
+		<h2>Experience & Education</h2>
+
+		<div class="timeline-item">
+			<div class="timeline-header">
+				<span class="timeline-title">IT Support — Chequers Autos</span>
+				<span class="timeline-date">2010 – 2024</span>
+			</div>
+			<p class="timeline-sub">Created and maintained the company website and online MOT booking system, troubleshoot technical issues, manage customer data using Excel, monitor business emails and handle customer enquiries and bookings.</p>
+		</div>
+		
+		<div class="timeline-item">
+			<div class="timeline-header">
+				<span class="timeline-title">Sales Associate — Cargo</span>
+				<span class="timeline-date">September 2013 - 2016</span>
+			</div>
+			<p class="timeline-sub">Provided personalised furniture sales and customer service. Improved store filing and data management by developing formula-based Excel spreadsheets that were adopted by store managers.</p>
+		</div>
+
+		<div class="timeline-item">
+			<div class="timeline-header">
+				<span class="timeline-title">Customer Service Advisor — Merlin Entertainments</span>
+				<span class="timeline-date">February 2017 – November 2017</span>
+			</div>
+			<p class="timeline-sub">Handled telephone enquiries, ticket bookings, upselling and customer complaints. Developed strong communication, problem-solving and conflict-resolution skills, including troubleshooting booking and promotional code issues.</p>
+		</div>
+
+		<div class="timeline-item">
+			<div class="timeline-header">
+				<span class="timeline-title">Sales Advisor — GO Outdoors (formerly Ultimate Outdoors)</span>
+				<span class="timeline-date">2019 – 2022</span>
+			</div>
+			<p class="timeline-sub">Provided product advice, attended supplier training and organised shop floor displays. Quickly progressed to independently overseeing a department containing approximately half the store's stock. Frequently received positive Trustpilot mentions and independently learned tent pole repairs, enabling the store to offer the service to customers.</p>
+		</div>
+
+		<div class="timeline-item">
+			<div class="timeline-header">
+				<span class="timeline-title">Transformation & Innovation Assistant — Kingston GP Chambers</span>
+				<span class="timeline-date">September 2024 – November 2025</span>
+			</div>
+			<p class="timeline-sub">Provided IT support across multiple GP practices, troubleshooting EMIS, AccuRx and other business systems. Worked with Windows 11 deployments, user accounts, digital forms, websites and internal IT processes, while creating training materials and supporting staff.</p>
+		</div>
+
+		<div class="timeline-item">
+			<div class="timeline-header">
+				<span class="timeline-title">HNC Computing and Systems Development (Level 4) — Kingston College</span>
+				<span class="timeline-date">September 2017 – June 2018</span>
+			</div>
+			<p class="timeline-sub">Studied computing and systems development, developing technical knowledge and practical IT skills.</p>
+		</div>
+
+		<div class="timeline-item">
+			<div class="timeline-header">
+				<span class="timeline-title">Access to Higher Education Diploma (Computing) — Kingston College</span>
+				<span class="timeline-date">September 2016 – June 2017</span>
+			</div>
+			<p class="timeline-sub">Achieved a Pass. (Pass/Fail)</p>
+		</div>
+
+		<div class="timeline-item">
+			<div class="timeline-header">
+				<span class="timeline-title">A-Level Design & Technology — Richard Challoner School</span>
+				<span class="timeline-date">September 2010 – June 2011</span>
+			</div>
+			<p class="timeline-sub">Achieved grade B.</p>
+		</div>
+
+		<div class="timeline-item">
+			<div class="timeline-header">
+				<span class="timeline-title">GCSEs — Richard Challoner School</span>
+				<span class="timeline-date">September 2005 – June 2009</span>
+			</div>
+			<p class="timeline-sub">Mathematics (C), English (C) and ICT (B).</p>
+		</div>
+
+		<div class="timeline-item">
+			<div class="timeline-header">
+				<span class="timeline-title">Google IT Support Professional Certificate — Coursera</span>
+				<span class="timeline-date">2023</span>
+			</div>
+			<p class="timeline-sub">Completed professional training covering IT support and technical troubleshooting.</p>
+		</div>
+
+	</section>
+
+
+      <section id="social">
+        <h2>Social</h2>
+        <div class="btn-group">
+          <a href="https://github.com/AJMifsud" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/ajmifsud/" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </section>
+    </main>
 
     <footer>
-        <div class="container">
-            <p>2024 Andy Mifsud - IT Support</p>
-        </div>
+      <p>&copy; <span id="year"></span> Andy Mifsud. Hosted on <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>.</p>
     </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
