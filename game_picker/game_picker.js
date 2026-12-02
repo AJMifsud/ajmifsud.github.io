@@ -1448,6 +1448,45 @@ function renderSidebarSearch(term, currentlyOpenId, currentlyOpenHtml) {
 	if (found) searchResultsContainer.innerHTML += listHtml;
 }
 
+async function callGetGameExtended(gameId) {
+    try {
+        // 1. Retrieve credentials from localStorage
+        const user = localStorage.getItem('ra_user');
+        const key = localStorage.getItem('ra_key');
+        
+        if (!user || !key) {
+            console.error("Error: Username or API key not found in localStorage (ra_user / ra_key).");
+            return null;
+        }
+
+        // 2. Import the RetroAchievements API client package
+        const raApi = await import("https://esm.sh/@retroachievements/api");
+        const authorization = raApi.buildAuthorization({ username: user, webApiKey: key });
+
+        // 3. Make the API call for extended game data
+        // Note: Depending on your exact version of @retroachievements/api, 
+        // the method might be named getGameExtended or getGameInfoAndUserProgress.
+        const apiMethod = raApi.getGameExtended || raApi.getGameInfoAndUserProgress;
+        
+        if (typeof apiMethod !== 'function') {
+            console.error("Error: getGameExtended / getGameInfoAndUserProgress method is not available in the loaded API module.");
+            return null;
+        }
+
+        console.log(`Fetching extended data for game ID: ${gameId}...`);
+        const data = await apiMethod(authorization, { 
+            username: user, 
+            gameId: parseInt(gameId, 10) 
+        });
+
+        console.log("Successfully retrieved extended game data:", data);
+        return data;
+
+    } catch (error) {
+        console.error("Failed to call getGameExtended API:", error);
+        return null;
+    }
+}
 
 // ==========================================
 // 3. RENDER: Default Console Sort
