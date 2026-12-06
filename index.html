@@ -29,12 +29,6 @@
 				}
 			}
 
-			* {
-				box-sizing: border-box;
-				margin: 0;
-				padding: 0;
-			}
-
 			body {
 				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 				background-color: var(--bg);
@@ -48,7 +42,6 @@
 				margin: 0 auto;
 			}
 
-			/* Navigation */
 			header {
 				padding: 2rem 0;
 				display: flex;
@@ -76,7 +69,6 @@
 				color: var(--accent);
 			}
 
-			/* Hero Section */
 			.hero {
 				padding: 4.5rem 0 3.5rem;
 			}
@@ -90,7 +82,7 @@
 			.hero p {
 				font-size: 1.15rem;
 				color: var(--muted);
-				max-width: 70%;
+				max-width: 85%;
 				margin-bottom: 1.75rem;
 			}
 
@@ -130,7 +122,6 @@
 				border-color: var(--muted);
 			}
 
-			/* Sections */
 			section {
 				padding: 3rem 0;
 				border-top: 1px solid var(--border);
@@ -146,7 +137,6 @@
 				margin-bottom: 1rem;
 			}
 
-			/* Projects Grid */
 			.projects-grid {
 				display: grid;
 				grid-template-columns: 1fr;
@@ -156,7 +146,7 @@
 
 			.mods-grid {
 				column-count: 2;
-				column-gap: 10px; /* Equal horizontal gap between columns */
+				column-gap: 10px;
 				margin-bottom: 1.5rem;
 				h4 {
 					margin: 0 1rem 1rem;
@@ -173,7 +163,7 @@
 				border: 1px solid var(--border);
 				border-radius: 8px;
 				padding: 5px;
-				margin-bottom: 10px; /* Matches column-gap for equal vertical spacing */
+				margin-bottom: 10px;
 				break-inside: avoid;
 			}
 
@@ -182,7 +172,6 @@
 			    flex-direction: column;
 				gap: 1rem;
 				width: 100%;
-				padding: 0 1rem 1rem;
 				align-items: center;
 			}
 
@@ -258,7 +247,6 @@
 				text-decoration: underline;
 			}
 
-			/* Skills */
 			.skills-list {
 				margin-bottom: 1.25rem;
 			}
@@ -271,7 +259,6 @@
 				font-size: 0.9rem;
 			}
 
-			/* Experience / Education */
 			.timeline-item {
 				margin-bottom: 1.5rem;
 			}
@@ -303,7 +290,6 @@
 				margin-bottom: 0.4rem;
 			}
 
-			/* Footer */
 			footer {
 				padding: 3rem 0;
 				border-top: 1px solid var(--border);
@@ -512,9 +498,10 @@
 
 			<main>
 				<section class="hero" style="border-top: none;">
-					<h1>Hi, I’m Andy.<br /> I build games and web applications to teach myself JavaScript.</h1>
-					<p>I'm Andy, an IT enthusiast with a background in computing and technical support. I have a Level 4 HNC in Computing and Systems Development and previously worked as a Transformation and Innovation Assistant, where I gained practical experience supporting IT systems and troubleshooting technical issues.<br>
-						This page showcases my personal projects, which I've been creating as a way to teach myself JavaScript and develop my programming skills. I'm always looking to build on my existing knowledge and put what I learn into practice through projects of my own.</p>
+					<h1>Hi, I’m Andy.<br>I build games and web applications to teach myself JavaScript.</h1>
+					<p>I'm Andy, an IT enthusiast with a background in computing and technical support.<br>
+						I have a Level 4 HNC in Computing and Systems Development and previously worked as a Transformation and Innovation Assistant, where I gained practical experience supporting IT systems and troubleshooting technical issues.<br><br>
+						This page showcases my personal projects, which I've been creating as a way to teach myself JavaScript and develop my programming skills. <br>I'm always looking to build on my existing knowledge and put what I learn into practice through projects of my own.</p>
 					<div class="btn-group">
 						<a href="assets/Andy Mifsud - CV 2026.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Download CV</a>
 						<a href="assets/Andy Mifsud reference form.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Download Reference Letter</a>
