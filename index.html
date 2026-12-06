@@ -110,9 +110,10 @@
 				transition: all 0.2s;
 			}
 
-			.btn-primary {
+			.btn-primary {    
 				background-color: var(--accent);
 				color: #ffffff;
+				border-radius: 5px;
 			}
 
 			.btn-primary:hover {
@@ -158,7 +159,7 @@
 				column-gap: 10px; /* Equal horizontal gap between columns */
 				margin-bottom: 1.5rem;
 				h4 {
-					margin: 1rem;
+					margin: 0 1rem 1rem;
 					text-align: center;
 				}
 			}
@@ -195,6 +196,22 @@
 				justify-content: space-between;
 			}
 
+			.card-content {
+				display: grid;
+				grid-template-columns: .4fr .6fr;
+			    align-items: center;
+				gap: 2rem;
+				position: relative;
+				p {
+					margin: 4rem 0;
+				}
+			}
+
+			.card-links {
+				position: absolute;
+				top: 0;
+			}
+
 			.card h3 {
 				font-size: 1.15rem;
 				margin-bottom: 0.5rem;
@@ -203,7 +220,15 @@
 			.card p {
 				color: var(--muted);
 				font-size: 0.95rem;
-				margin-bottom: 1.25rem;
+			}
+
+			.header {
+				display: flex;
+			}
+
+			.header .tags{
+				display: inline;
+				margin-left: auto;
 			}
 
 			.tags {
@@ -223,8 +248,7 @@
 			}
 
 			.card-links a {
-				font-size: 0.9rem;
-				color: var(--accent);
+				font-size: 1rem;
 				text-decoration: none;
 				margin-right: 1rem;
 				font-weight: 500;
@@ -306,13 +330,28 @@
 				nav a {
 					margin: 0 0.75rem;
 				}
+
+			}
+
+			@media (max-width: 1340px) {
+				
+				.card-content {
+					grid-template-columns: 1fr;
+				}
+
+				.card-links {
+					position: unset;
+				}
+
+				.card p {
+					margin: auto 0;
+				}
+
 			}
 
 			.bs-style-carousel {
 				position: relative;
 				width: 100%;
-				max-width: 900px;
-				margin: 0 auto;
 				overflow: hidden;
 			}
 
@@ -477,7 +516,6 @@
 					<p>I'm Andy, an IT enthusiast with a background in computing and technical support. I have a Level 4 HNC in Computing and Systems Development and previously worked as a Transformation and Innovation Assistant, where I gained practical experience supporting IT systems and troubleshooting technical issues.<br>
 						This page showcases my personal projects, which I've been creating as a way to teach myself JavaScript and develop my programming skills. I'm always looking to build on my existing knowledge and put what I learn into practice through projects of my own.</p>
 					<div class="btn-group">
-						<a href="#projects" class="btn btn-primary">View Projects</a>
 						<a href="assets/Andy Mifsud - CV 2026.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Download CV</a>
 						<a href="assets/Andy Mifsud reference form.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Download Reference Letter</a>
 					</div>
@@ -488,8 +526,19 @@
 					<h3>Web Applications</h3>
 					<div class="projects-grid">
 						<article class="card">
-							<div>
+							<div class="header">
 								<h4>RetroAchievements Game Picker</h4>
+								<div class="tags">
+									<span class="tag">HTML</span>
+									<span class="tag">CSS</span>
+									<span class="tag">JavaScript</span>
+								</div>
+							</div>
+							<div class="card-content">
+								<div class="card-links">
+									<a class="btn btn-primary" href="https://ajmifsud.github.io/gamepicker" target="_blank" rel="noopener">Live Demo &rarr;</a>
+									<a class="btn btn-primary" href="assets/Game Picker preview.mp4" target="_blank" rel="noopener">Video Demo &rarr;</a>
+								</div>
 								<p>The RetroAchievements Game Picker is a personal web project designed to help players decide what to play next from their existing game library. It connects to the RetroAchievements API to retrieve the user's gaming library and achievement data, using a random selection process to pick a console followed by a game. The selection process takes the player's existing progress into account, automatically excluding games they have already completed or mastered, so the focus remains on games they still have left to play.<br><br>
 									Beyond its random game selection feature, the project offers a range of additional features designed to give players a better understanding of their gaming habits. It provides insights into their play style, displays achievement progress and rank history, and includes custom filters that aren't available on the official RetroAchievements website. These filters allow users to refine their game library and tailor the selection process to their own preferences.<br><br>
 									I originally developed the project as a way to teach myself JavaScript by building something practical that I would genuinely use. As the project has grown, I've continued adding features and refining its functionality, giving me the opportunity to develop my understanding of API integration and browser-based data storage while working on a project that combines my interest in gaming with programming.</p>
@@ -519,21 +568,22 @@
 										<span class="bs-style-chevron" aria-hidden="true">&#10095;</span>
 									</button>
 								</div>
+							</div>
+						</article>
+
+						<article class="card">
+							<div class="header">
+								<h4>Dunghead (Card Game)</h4>
 								<div class="tags">
 									<span class="tag">HTML</span>
 									<span class="tag">CSS</span>
 									<span class="tag">JavaScript</span>
 								</div>
 							</div>
-							<div class="card-links">
-								<a href="https://ajmifsud.github.io/gamepicker" target="_blank" rel="noopener">Live Demo &rarr;</a>
-								<a href="assets/Game Picker preview.mp4" target="_blank" rel="noopener">Video Demo &rarr;</a>
-							</div>
-						</article>
-
-						<article class="card">
-							<div>
-								<h4>Dunghead (Card Game)</h4>
+							<div class="card-content">
+								<div class="card-links">
+									<a class="btn btn-primary" href="https://ajmifsud.github.io/dunghead" target="_blank" rel="noopener">Play Dunghead &rarr;</a>
+								</div>
 								<p>Dunghead is a browser-based adaptation of a traditional card game that I grew up playing. Having spent time playing the original game, being able to recreate it through programming was a particularly special experience, allowing me to turn something I have fond memories of into an interactive digital version.<br><br>
 									Designed for 2 to 4 players, the objective is to get rid of all your cards before everyone else. The last player left holding cards is declared the Dunghead! The game follows a set of card-ranking rules, with certain cards acting as special tricks that can change the course of play. These include the ability to take another turn, skip the next player, restrict which cards can be played or clear the entire pile.<br><br>
 									The game recreates the different stages of play, from the initial hand of cards through to the face-up and face-down cards that players must eventually work their way through. Much of the gameplay is handled automatically, including dealing cards, managing turns and enforcing the rules. It also includes customisable settings, allowing players to adjust the number of players, bot speeds and other aspects of the game.<br><br>
@@ -564,20 +614,22 @@
 										<span class="bs-style-chevron" aria-hidden="true">&#10095;</span>
 									</button>
 								</div>
+							</div>
+						</article>
+
+						<article class="card">
+							<div class="header">
+								<h4>Wordy! - A Wordle remake by Andy!</h4>
 								<div class="tags">
 									<span class="tag">HTML</span>
 									<span class="tag">CSS</span>
 									<span class="tag">JavaScript</span>
 								</div>
 							</div>
-							<div class="card-links">
-								<a href="https://ajmifsud.github.io/dunghead" target="_blank" rel="noopener">Play Dunghead &rarr;</a>
-							</div>
-						</article>
-
-						<article class="card">
-							<div>
-								<h4>Wordy! - A Wordle remake by Andy!</h4>
+							<div class="card-content">
+								<div class="card-links">
+									<a class="btn btn-primary" href="https://ajmifsud.github.io/wordy" target="_blank" rel="noopener">Play Wordy! &rarr;</a>
+								</div>
 								<p>Wordy is a personal web project inspired by the popular word-guessing game Wordle. The objective is to correctly identify a hidden word within a limited number of attempts, using feedback from each guess to work out which letters are in the correct positions and which letters appear elsewhere in the word.<br><br>
 									Unlike the standard Wordle format, Wordy allows players to customise the length of the words they want to guess, offering greater flexibility and different levels of difficulty. It features an interactive on-screen keyboard and a definitions feature, which allows players to look up the meaning of a word once they've discovered it. This adds an additional educational element to the game, allowing players to expand their vocabulary alongside the usual word-guessing challenge.<br><br>
 									I developed Wordy as a way to improve my JavaScript skills by recreating a familiar game while introducing my own functionality. The project has given me the opportunity to work with game logic and user interaction, as well as exploring how external resources can be used to retrieve and display information within a webpage.</p>
@@ -607,14 +659,6 @@
 										<span class="bs-style-chevron" aria-hidden="true">&#10095;</span>
 									</button>
 								</div>
-								<div class="tags">
-									<span class="tag">HTML</span>
-									<span class="tag">CSS</span>
-									<span class="tag">JavaScript</span>
-								</div>
-							</div>
-							<div class="card-links">
-								<a href="https://ajmifsud.github.io/wordy" target="_blank" rel="noopener">Play Wordy! &rarr;</a>
 							</div>
 						</article>
 					</div>
