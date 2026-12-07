@@ -135,6 +135,7 @@
 			h3 {
 				font-size: 1.125rem;
 				margin-bottom: 1rem;
+				margin-left: 0.625rem;
 			}
 
 			.projects-grid {
@@ -208,7 +209,7 @@
 
 			.card p {
 				color: var(--muted);
-				font-size: 0.95rem;
+				font-size: 0.9rem;
 			}
 
 			.header {
@@ -221,7 +222,8 @@
 			}
 
 			.header .tags{
-				display: inline;
+				display: inline-flex;
+				justify-content: flex-end;
 				margin-bottom: 0;
 				margin-left: auto;
 				height: fit-content;
@@ -256,6 +258,9 @@
 
 			.skills-list {
 				margin-bottom: 1.25rem;
+				div {
+					margin-left: 0.625rem;
+				}
 			}
 
 			.skill-pill {
@@ -278,6 +283,7 @@
 
 			.timeline-item {
 				margin-bottom: 1.5rem;
+				margin-left: 1.25rem;
 			}
 
 			.timeline-item:last-child {
@@ -318,6 +324,12 @@
 			footer a {
 				color: var(--accent);
 				text-decoration: none;
+			}
+
+			#social {
+				.btn-group {
+					margin-left: 1.25rem;
+				}
 			}
 
 			@media (max-width: 600px) {
@@ -468,17 +480,25 @@
 			.smo .bs-style-chevron {
 				padding-bottom: 20px;
 			}
-			
-			.more-text {
-				display: inline-block;
-				max-height: 0;
-				opacity: 0;
+			.mod-info p {
 				overflow: hidden;
-				vertical-align: top;
-				transition: max-height 0.35s ease, opacity 0.35s ease;
+				transition: max-height 0.35s ease;
 			}
-			.expanded .more-text { max-height: 500px; opacity: 1; display: inline-block;}
-			.expanded .dots { display: none; }
+
+			.more-text {
+				display: inline;
+				opacity: 0;
+				transition: opacity 0.35s ease;
+			}
+
+			.expanded .more-text {
+				opacity: 1;
+			}
+
+			.expanded .dots {
+				display: none;
+			}
+
 		</style>
 		<script>
 			(() => {
@@ -536,10 +556,40 @@
 				});
 			})();
 
-			function toggleReadMore(btn) {
-			const isExpanded = btn.parentElement.classList.toggle('expanded');
-			btn.textContent = isExpanded ? 'Read less' : 'Read more';
+			function setReadMoreHeights() {
+				document.querySelectorAll('.mod-info p').forEach(p => {
+					const dots = p.querySelector('.dots');
+					if (!dots) return;
+
+					const collapsedHeight =
+						dots.getBoundingClientRect().bottom -
+						p.getBoundingClientRect().top;
+
+					p.dataset.collapsedHeight = collapsedHeight;
+
+					const isExpanded = p.parentElement.classList.contains('expanded');
+
+					p.style.maxHeight = isExpanded
+						? `${p.scrollHeight}px`
+						: `${collapsedHeight}px`;
+				});
 			}
+
+			function toggleReadMore(btn) {
+				const info = btn.parentElement;
+				const p = info.querySelector('p');
+
+				const isExpanded = info.classList.toggle('expanded');
+
+				p.style.maxHeight = isExpanded
+					? `${p.scrollHeight}px`
+					: `${p.dataset.collapsedHeight}px`;
+
+				btn.textContent = isExpanded ? 'Read less' : 'Read more';
+			}
+
+			window.addEventListener('load', setReadMoreHeights);
+			window.addEventListener('resize', setReadMoreHeights);
 		</script>
 	</head>
 	<body>
